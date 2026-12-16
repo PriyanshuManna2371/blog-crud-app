@@ -1,0 +1,31 @@
+{
+  "blogs": [
+    {
+      "id": "1",
+      "title": "Introduction to Web Development",
+      "content": "Web development is the process of creating websites and web applications using HTML, CSS, JavaScript and React.",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+      "video": "",
+      "author": "Admin",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "2",
+      "title": "Learning React JS",
+      "content": "React is a JavaScript library used to build interactive user interfaces. It uses reusable components.",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee",
+      "video": "",
+      "author": "Admin",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Record",
+      "content": "Hello Mister",
+      "image": "",
+      "video": "",
+      "author": "Sujit",
+      "date": "2026-11-27",
+      "id": "P2ycJJg"
+    }
+  ]
+}
