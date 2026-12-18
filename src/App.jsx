@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import BlogForm from "./components/BlogForm";
 import BlogList from "./components/BlogList";
 import {
@@ -17,23 +17,24 @@ function App() {
   const [editingBlog, setEditingBlog] = useState(null);
 
   // Fetch blogs
-  const fetchBlogs = async () => {
+  const fetchBlogs = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
 
       const response = await getBlogs();
       setBlogs(response.data);
-    } catch (err) {
+    } catch {
       setError("Failed to load blogs. Please check your server.");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchBlogs();
-  }, []);
+    const timer = setTimeout(() => fetchBlogs(), 0);
+    return () => clearTimeout(timer);
+  }, [fetchBlogs]);
 
   // Add or update blog
   const handleSubmit = async (formData) => {
@@ -58,7 +59,7 @@ function App() {
       }
 
       await fetchBlogs();
-    } catch (err) {
+    } catch {
       setError("Unable to save blog. Please try again.");
     }
   };
@@ -84,7 +85,7 @@ function App() {
       setError("");
       await deleteBlog(id);
       await fetchBlogs();
-    } catch (err) {
+    } catch {
       setError("Unable to delete blog.");
     }
   };
@@ -111,6 +112,7 @@ function App() {
       <main className="container">
 
         <BlogForm
+          key={editingBlog?.id || "new-blog"}
           onSubmit={handleSubmit}
           editingBlog={editingBlog}
           onCancel={() => setEditingBlog(null)}

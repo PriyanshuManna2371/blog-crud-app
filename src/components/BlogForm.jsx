@@ -1,33 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 function BlogForm({ onSubmit, editingBlog, onCancel }) {
-  const [form, setForm] = useState({
-    title: "",
-    content: "",
-    image: "",
-    video: "",
-    author: ""
-  });
-
-  useEffect(() => {
-    if (editingBlog) {
-      setForm({
-        title: editingBlog.title || "",
-        content: editingBlog.content || "",
-        image: editingBlog.image || "",
-        video: editingBlog.video || "",
-        author: editingBlog.author || ""
-      });
-    } else {
-      setForm({
-        title: "",
-        content: "",
-        image: "",
-        video: "",
-        author: ""
-      });
-    }
-  }, [editingBlog]);
+  const [form, setForm] = useState(() => ({
+    title: editingBlog?.title || "",
+    content: editingBlog?.content || "",
+    image: editingBlog?.image || "",
+    video: editingBlog?.video || "",
+    author: editingBlog?.author || ""
+  }));
 
   const wordCount = form.content.trim()
     ? form.content.trim().split(/\s+/).length
